@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Staff Login | Blue Town Council{% endblock %}
+{% block content %}
+
+<div style="max-width: 500px; margin: 60px auto; padding: 0 20px;">
+  <div class="info-box">
+    <h1 style="color: #1e3c72; text-align: center; margin-top: 0;">Staff Login</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">
+      Access the Projects Dashboard
+    </p>
+
+    {% if error_message %}
+      <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; border: 1px solid #f5c6cb; margin-bottom: 20px;">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form method="post" action="/staff-login/">
+      {% csrf_token %}
+      
+      <div style="margin-bottom: 20px;">
+        <label for="username" style="display: block; font-weight: 600; color: #333; margin-bottom: 8px;">
+          Username:
+        </label>
+        <input 
+          type="text" 
+          name="username" 
+          id="username" 
+          required
+          autofocus
+          style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;"
+        >
+      </div>
+
+      <div style="margin-bottom: 25px;">
+        <label for="password" style="display: block; font-weight: 600; color: #333; margin-bottom: 8px;">
+          Password:
+        </label>
+        <input 
+          type="password" 
+          name="password" 
+          id="password" 
+          required
+          style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;"
+        >
+      </div>
+
+      <button 
+        type="submit" 
+        style="width: 100%; background: #1e3c72; color: white; padding: 14px; border: none; border-radius: 5px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s;"
+        onmouseover="this.style.background='#152a5a'"
+        onmouseout="this.style.background='#1e3c72'"
+      >
+        Login to Dashboard
+      </button>
+    </form>
+
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
+      <p style="color: #666; font-size: 0.9rem;">
+        <a href="/" style="color: #1e3c72; text-decoration: none;">← Back to Home</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

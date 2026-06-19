@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website Home</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Henny+Penny&family=Mouse+Memoirs&display=swap');
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #dde014; /* light blue */
+        }
+        .header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            background: #dde014;
+            color: #000000;
+            padding: 60px 60px 20px 60px; /* Increase top/bottom and side padding */
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+        }
+        .header-logo svg {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .header-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            font-family: "Mouse memoirs", cursive;
+            margin-top: -50px; /* Moves title higher */
+        }
+        .header-slogan {
+            text-align: right;
+            font-size: 1.1rem;
+            font-family: 'Henny Penny', cursive;
+            min-width: 220px;
+            margin-top: 50px; /* Moves slogan down */
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: #96b40f;
+            padding: 12px 0;
+        }
+        .nav-btn {
+            background: #301a1a;
+            color: #ffffff;
+            border: none;
+            margin: 0 18px;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            font-family: 'Fredoka', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nav-btn:hover {
+            background: #e0e0e0;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center; /* Vertically center side-box with grid-area */
+            margin: 50px 0 0 0;
+            min-height: 60vh;
+        }
+        .side-box {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            width: 180px;
+            height: 350px;
+        margin-left: 700px; /* Move closer to grid */
+            margin-right: 0;
+            align-self: center; /* Center vertically in flex container */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .grid-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 32px;
+        margin-left: 30px; /* Reduce space between side-box and grid */
+        }
+        .main-box {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 16px;
+            width: 500px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .side-box {
+                margin: 0 0 30px 0;
+                width: 80vw;
+                height: 120px;
+            }
+            .grid-area {
+                margin-left: 0;
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+            }
+            .main-box {
+                width: 80vw;
+                height: 120px;
+            }
+        }
+        /* minimal styling - adapt to your site's CSS */
+    body { font-family: Arial, sans-serif; margin:0; }
+    .topbar { background:#222; color:#fff; padding:12px 16px; display:flex; gap:12px; align-items:center; }
+    .topbar a { color:#fff; text-decoration:none; }
+    .content { padding:20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-logo">
+            <img src="../../images/talk-rat-talk-logo.svg" alt="not found" style="width:50px; height:50px; margin-right:10px;">
+        </div>
+        <div class="header-title">Talk Rat Talk</div>
+        <div class="header-slogan">Chees'in throught life one nibble at a time</div>
+    </div>
+    <div class="navbar">
+        <button class="nav-btn">Rattus Adventures</button>
+        <button class="nav-btn">Nibbles and Leafs</button>
+        <button class="nav-btn">Tail End Stories</button>
+        <button class="nav-btn">Cat Nipped</button>
+        <a class="nav-btn" href="../../index.html">Talk Rat Talk</a>
+        <!-- Nav button linking to the mock exam page -->
+        <a class="nav-btn" href="../../mock_exam.html">Mock Exam</a>
+    </div>
+    <div class="main-content">
+        <div class="side-box">Quick Links</div>
+        <div class="grid-area">
+            <div class="main-box">
+                <h2>Rattus Adventures</h2>
+                <img src="path/to/image.jpg" alt="Description" style="width:100px; height:auto;">
+                <ul>
+                    <li>First bullet point</li>
+                    <li>Second bullet point</li>
+                    <li>Third bullet point</li>
+                </ul>
+            </div>
+            <div class="main-box">
+                <h2>Nibbles and Leafs</h2>
+                <img src="../../images/talk-rat-talk-logo.svg" alt="Adventures" style="width:100px; height:auto; margin: 10px 0;">
+                <ul>
+                    <li>Explore new places</li>
+                    <li>Meet new friends</li>
+                    <li>Discover secrets</li>
+                </ul>
+            </div>
+            <div class="main-box">
+                <h2>Tall End Stories</h2>
+                <img src="../../images/talk-rat-talk-logo.svg" alt="Nibbles" style="width:100px; height:auto; margin: 10px 0;">
+                <ul>
+                    <li>Favorite snacks</li>
+                    <li>Healthy treats</li>
+                    <li>Recipe ideas</li>
+                </ul>
+            </div>
+            <div class="main-box">
+                <h2>Cat Napped</h2>
+                <img src="/workspaces/wat-2025-CB445/portfolio/images/cat_alert.png" alt="Stories" style="width:100px; height:auto; margin: 10px 0;">
+                <ul>
+                    <li>Funny tales</li>
+                    <li>Life lessons</li>
+                    <li>Community news</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-box">
+        <div class="footer-content">
+            <a href="#subscribe">Subscribe</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </div>
+    <header class="topbar">
+    <a href="index.html">Home</a>
+    <a href="mock_exam.html" aria-current="page">Mock Exam</a>
+    <!-- add other links as needed -->
+  </header>
+
+  <main class="content">
+    <h1>Mock Exam</h1>
+    <p>Place your mock questions, links, or embedded content here.</p>
+    <!-- Example: link to a PDF or an interactive quiz -->
+    <p><a href="mock_exam_questions.pdf">Download questions (PDF)</a></p>
+  </main>
+</body>
+</html>

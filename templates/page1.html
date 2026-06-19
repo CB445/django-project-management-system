@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Submit Project | Blue Town Council{% endblock %}
+{% block content %}
+<h1 class="page-title">Submit a New Project</h1>
+
+{% if messages %}
+  <div style="max-width: 1200px; margin: 0 auto 20px; padding: 0 20px;">
+    {% for message in messages %}
+      <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; border: 1px solid #c3e6cb; margin-bottom: 10px;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="layout">
+  <!-- left: quick links -->
+  <aside class="quick-links" aria-labelledby="quick-links-heading">
+    <h2 id="quick-links-heading">Quick Links</h2>
+    <nav>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 15px;">
+          <a href="/page2/" style="display: block; padding: 12px; background: #f0f0f0; border-radius: 5px; text-decoration: none; color: #1e3c72; font-weight: 500; transition: background 0.3s;">
+            View All Projects
+          </a>
+        </li>
+        <li style="margin-bottom: 15px;">
+          <a href="/admin/" style="display: block; padding: 12px; background: #f0f0f0; border-radius: 5px; text-decoration: none; color: #1e3c72; font-weight: 500; transition: background 0.3s;">
+            Dashboard
+          </a>
+        </li>
+        <li style="margin-bottom: 15px;">
+          <a href="mailto:info@bluetowncouncil.gov.uk" style="display: block; padding: 12px; background: #f0f0f0; border-radius: 5px; text-decoration: none; color: #1e3c72; font-weight: 500; transition: background 0.3s;">
+            Council Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- right: submit form and recent projects -->
+  <section class="content-right">
+    <!-- Add Project Form -->
+    <div class="info-box">
+      <h2>Add a Council Project</h2>
+      <p>Submit a new project proposal for Blue Town Council. Fill out all required fields below.</p>
+      
+      <form method="post" style="margin-top: 20px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background: #1e3c72; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 15px;">
+          Submit Project
+        </button>
+      </form>
+    </div>
+
+    <!-- Recently Submitted Projects -->
+    <div class="info-box" style="margin-top: 30px;">
+      <h2>Recently Submitted Projects</h2>
+      {% if recent_projects %}
+        <div style="margin-top: 20px;">
+          {% for project in recent_projects %}
+            <div style="padding: 15px; background: #f9f9f9; border-radius: 5px; margin-bottom: 15px; border-left: 4px solid #1e3c72;">
+              <h3 style="margin: 0 0 8px 0; color: #1e3c72; font-size: 1.1rem;">{{ project.title }}</h3>
+              <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+                <strong>Status:</strong> 
+                <span style="background: #e3f2fd; padding: 3px 8px; border-radius: 3px; font-size: 0.85rem;">{{ project.get_status_display }}</span>
+              </p>
+              <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+                <strong>Dates:</strong> 
+                {% if project.start_date %}{{ project.start_date|date:"M d, Y" }}{% else %}Not set{% endif %}
+                {% if project.end_date %} - {{ project.end_date|date:"M d, Y" }}{% endif %}
+              </p>
+              {% if project.ward %}
+                <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+                  <strong>Ward:</strong> {{ project.ward.name }}
+                </p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color: #666; font-style: italic; margin-top: 15px;">No projects added yet.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+from django.contrib import admin
+from .models import CouncilProject
+
+@admin.register(CouncilProject)
+class CouncilProjectAdmin(admin.ModelAdmin):
+    list_display = ("title", "status", "council_member_in_charge", "budget", "start_date", "created_at")
+
+<style>
+/* Quick Links Sidebar */
+.quick-links {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.quick-links h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.quick-links ul li a:hover {
+    background: #e0e0e0 !important;
+}
+</style>

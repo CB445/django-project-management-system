@@ -1,0 +1,30 @@
+# Copilot Instructions for wat-2025-CB445
+
+- Two Django stacks exist. Pick one per task and do not mix modules:
+  - Root stack (`manage.py` + `mysite/` + apps `pages/`, root `supply_chain/` with Ward/Councillor/CouncilProject/NewsItem models).
+  - Nested stack in `Django Project/` (`manage.py` + `myproject/` + its own `supply_chain/` app with Council/Project/NewsItem). Python imports will collide if you mix them.
+- Run servers per stack:
+  - Root: from repo root  then `python manage.py runserver 0.0.0.0:3865` (settings `mysite.settings`).
+  - Nested: `cd "Django Project" && python manage.py migrate && python manage.py runserver` (settings `myproject.settings`).
+- Data entry points:
+  - Root pages app (`pages/views.py`) renders `home`, `page1` form submission, `page2` filtering/search/paginated project list, `project_detail` by slug, `dashboard` stats (staff-only), `staff_login`/`staff_logout`.
+  - Root forms: `pages/forms.py` uses `CouncilProject` and other root `supply_chain` models; keep fields/choices in sync with that model.
+  - Nested supply_chain views: `Django Project/supply_chain/views.py` only exposes `hello_world_index` and `all_councils`; template `all_councils_list.html` lists councils.
+- Models and migrations:
+  - Root `supply_chain/models.py` defines Ward, Councillor, CouncilProject (slug/status/budget/dates), NewsItem; ordering by `created_at`/`published_at`.
+  - Nested `Django Project/supply_chain/models.py` has Council and Project; NewsItem FK should point to `"Project"` (string) to avoid circular imports; do not re-import `.models` inside that file.
+  - Each stack has its own migration set under its app directory; do not run migrations from one stack while using the other settings module.
+- URLs:
+  - Root `mysite/urls.py` routes only `pages.urls`; supply_chain URLs are not wired there.
+  - Nested `myproject/urls.py` includes `supply_chain.urls` under `/supply_chain/` and admin.
+- Templates:
+  - Root uses `templates/` directory; pages templates live alongside (`home.html`, `page1.html`, `page2.html`, `page3.html`, `dashboard.html`, `project_detail.html`).
+  - Nested supply_chain templates under `Django Project/supply_chain/templates/supply_chain/` (e.g., `all_councils_list.html`, `project_detail.py` despite extension).
+- Fixtures: sample councils in `Django Project/supply_chain/fixtures/councils.json`; load with `python manage.py loaddata councils` when using nested stack.
+- Static/portfolio: `portfolio/` is a static site; run `python my_test_web_server.py` from repo root to serve it for quick preview.
+- Common pitfalls:
+  - Circular imports in nested `supply_chain/models.py` are resolved by removing `.models` self-import and using string FK targets.
+  - Ensure you activate the right settings module before managing migrations or running tests to avoid SQLite schema drift.
+  - File paths with spaces ("Django Project") need quoting in shell commands.
+- Testing: no dedicated test commands defined; use `python manage.py test` from the chosen stack.
+- When adding models or forms, mirror updates across dependent pieces (e.g., root `CouncilProject` fields align with `pages/forms.py` and page templates).

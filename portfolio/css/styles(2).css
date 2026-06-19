@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Gluten:wght@100..900&family=Permanent+Marker&family=Salsa&display=swap');
+
+/* Use the imported fonts */
+:root{
+  --gluten: "Gluten", sans-serif;
+  --marker: "Permanent Marker", cursive;
+  --salsa: "Salsa", cursive;
+}
+
+body {
+  font-family: var(--gluten);
+  color: #222;
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Example utility classes using the new fonts */
+.brand {
+  font-family: var(--marker);
+  font-size: 1.75rem;
+  color: #222;
+}
+
+.slogan {
+  font-family: var(--salsa);
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* small responsive container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}

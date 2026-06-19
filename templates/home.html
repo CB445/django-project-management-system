@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Home | Blue Town Council{% endblock %}
+{% block content %}
+<h1 class="page-title">Welcome to Blue Town Council</h1>
+
+<div class="layout">
+  <!-- left: news feed -->
+  <aside class="news" aria-labelledby="news-heading">
+    <h2 id="news-heading">News Feed</h2>
+    {% if news_items %}
+      {% for item in news_items %}
+        <div class="item">
+          <time>{{ item.published_at|date:"M d, Y" }}</time>
+          <h3 style="margin: 8px 0; color: #1e3c72;">{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          {% if item.project %}
+            <a href="/page2/" style="font-size: 0.9rem;">[Related: {{ item.project.title }}]</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No news items yet.</p>
+    {% endif %}
+    <p style="margin-top:.5rem"><a href="/page1/">More updates →</a></p>
+  </aside>
+
+  <!-- right: grid of info boxes -->
+  <section class="content-right">
+    <div class="cards">
+      <article class="info-box">
+        <h2>Overview</h2>
+        <p>Welcome to the Blue Town Council community portal. This website provides residents with transparent access to view all current and planned council projects, submit innovative ideas and suggestions for community improvements, and actively track the progress of ongoing initiatives. We believe in open governance and community participation, ensuring every resident has a voice in shaping our town's future. Whether you're interested in infrastructure development, community programs, or local services, you can stay informed and engaged with your council's work through this platform.</p>
+      </article>
+
+      <article class="info-box">
+        <h2>Features</h2>
+        <ul>
+          <li><strong>Submit a New Project Idea</strong> - Share your innovative suggestions for community improvements. <a href="/page1/">Go to Submit Project →</a></li>
+          <li><strong>Browse All Projects</strong> - View all current and planned council projects with detailed information. <a href="/page2/">View Projects →</a></li>
+          <li><strong>View Project Statistics</strong> - Access comprehensive analytics and data about council initiatives. <a href="/admin/">Open Dashboard →</a></li>
+        </ul>
+      </article>
+
+      <article class="info-box">
+        <h2>Contact</h2>
+        <p>Have questions or feedback? Get in touch with the Blue Town Council:</p>
+        <ul style="list-style: none; padding: 0; margin: 15px 0;">
+          <li style="margin: 10px 0;"><strong>Email:</strong> <a href="mailto:info@bluetowncouncil.gov.uk">info@bluetowncouncil.gov.uk</a></li>
+          <li style="margin: 10px 0;"><strong>Phone:</strong> <a href="tel:+441234567890">+44 1234 567890</a></li>
+          <li style="margin: 10px 0;"><a href="/page3/" style="font-weight: bold;">Submit a Contact Form →</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}

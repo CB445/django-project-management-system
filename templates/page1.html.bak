@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Page 1 | MySite{% endblock %}
+{% block content %}
+<h1>Page 1 — Council Projects</h1>
+
+<div class="layout">
+  <aside class="news" aria-labelledby="news-heading">
+    <h2 id="news-heading">Quick links</h2>
+    <p><a href="/page2/">Page 2</a></p>
+    <p><a href="/page3/">Page 3</a></p>
+  </aside>
+
+  <section class="content-right">
+    <div class="cards">
+      <div class="info-box">
+        <h3>Add a Council Project</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div>
+            {{ form.title.label_tag }}<br>
+            {{ form.title }}
+            {{ form.title.errors }}
+          </div>
+          <div>
+            {{ form.description.label_tag }}<br>
+            {{ form.description }}
+            {{ form.description.errors }}
+          </div>
+          <div>
+            {{ form.status.label_tag }}<br>
+            {{ form.status }}
+            {{ form.status.errors }}
+          </div>
+          <div>
+            {{ form.council_member_in_charge.label_tag }}<br>
+            {{ form.council_member_in_charge }}
+            {{ form.council_member_in_charge.errors }}
+          </div>
+          <div>
+            {{ form.budget.label_tag }}<br>
+            {{ form.budget }}
+            {{ form.budget.errors }}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div>
+              {{ form.start_date.label_tag }}<br>
+              {{ form.start_date }}
+              {{ form.start_date.errors }}
+            </div>
+            <div>
+              {{ form.end_date.label_tag }}<br>
+              {{ form.end_date }}
+              {{ form.end_date.errors }}
+            </div>
+          </div>
+          <p><button type="submit">Add project</button></p>
+        </form>
+      </div>
+
+      <div class="info-box" style="grid-column: 1 / -1;">
+        <h3>Active Projects</h3>
+        {% if projects %}
+          <div class="cards">
+            {% for p in projects %}
+              <article class="info-box" style="padding:0.75rem;">
+                <strong>{{ p.title }}</strong>
+                <div style="font-size:0.9rem; color:#334;">
+                  <small>Status: {{ p.get_status_display }} • Lead: {{ p.council_member_in_charge|default:"—" }}</small>
+                </div>
+                <div style="margin-top:.35rem;">
+                  <small>Budget: {{ p.budget|default:"—" }} • Dates: {% if p.start_date %}{{ p.start_date }}{% else %}—{% endif %} → {% if p.end_date %}{{ p.end_date }}{% else %}—{% endif %}</small>
+                  <p style="margin:.5rem 0 0 0;">{{ p.description|default:"No description provided." }}</p>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>No projects added yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+from django.contrib import admin
+from .models import CouncilProject
+
+@admin.register(CouncilProject)
+class CouncilProjectAdmin(admin.ModelAdmin):
+    list_display = ("title", "status", "council_member_in_charge", "budget", "start_date", "created_at")

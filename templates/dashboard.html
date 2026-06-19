@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Projects Dashboard | Blue Town Council{% endblock %}
+{% block content %}
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+  <!-- User Info Bar -->
+  <div style="background: #e3f2fd; padding: 10px 20px; border-radius: 5px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <span style="color: #1e3c72; font-weight: 500;">
+      Logged in as: <strong>{{ user.username }}</strong> {% if user.is_superuser %}(Superuser){% elif user.is_staff %}(Staff){% endif %}
+    </span>
+    <a href="/staff-logout/" style="color: #1e3c72; text-decoration: none; font-weight: 500;">Logout →</a>
+  </div>
+
+  <h1 class="page-title">Projects Dashboard</h1>
+
+  <!-- Statistics Cards -->
+  <div class="cards" style="margin-bottom: 40px;">
+    <article class="info-box stat-card">
+      <h2 style="color: #1e3c72; font-size: 2.5rem; margin: 0;">{{ total_projects }}</h2>
+      <p style="color: #666; font-size: 1.1rem; margin: 10px 0 0 0; font-weight: 500;">Total Projects</p>
+    </article>
+
+    <article class="info-box stat-card">
+      <h2 style="color: #0066cc; font-size: 2.5rem; margin: 0;">{{ active_projects }}</h2>
+      <p style="color: #666; font-size: 1.1rem; margin: 10px 0 0 0; font-weight: 500;">Active Projects</p>
+    </article>
+
+    <article class="info-box stat-card">
+      <h2 style="color: #ff9800; font-size: 2.5rem; margin: 0;">{{ planned_projects }}</h2>
+      <p style="color: #666; font-size: 1.1rem; margin: 10px 0 0 0; font-weight: 500;">Planned Projects</p>
+    </article>
+
+    <article class="info-box stat-card">
+      <h2 style="color: #4caf50; font-size: 2.5rem; margin: 0;">{{ completed_projects }}</h2>
+      <p style="color: #666; font-size: 1.1rem; margin: 10px 0 0 0; font-weight: 500;">Completed Projects</p>
+    </article>
+  </div>
+
+  <!-- Projects by Ward Table -->
+  <div class="info-box" style="margin-bottom: 40px;">
+    <h2 style="color: #1e3c72; margin-top: 0;">Projects by Ward</h2>
+    {% if projects_by_ward %}
+      <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+          <tr style="background: #f5f5f5; border-bottom: 2px solid #ddd;">
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #333;">Ward Name</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #333;">Project Count</th>
+            <th style="padding: 12px; text-align: right; font-weight: 600; color: #333;">Total Budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ward_data in projects_by_ward %}
+            <tr style="border-bottom: 1px solid #eee;">
+              <td style="padding: 12px; color: #555;">{{ ward_data.ward__name|default:"Unassigned" }}</td>
+              <td style="padding: 12px; text-align: center; color: #555; font-weight: 500;">{{ ward_data.count }}</td>
+              <td style="padding: 12px; text-align: right; color: #555; font-weight: 500;">
+                {% if ward_data.total_budget %}
+                  £{{ ward_data.total_budget|floatformat:2 }}
+                {% else %}
+                  £0.00
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color: #666; font-style: italic; margin-top: 15px;">No ward data available.</p>
+    {% endif %}
+  </div>
+
+  <!-- Recently Updated Projects -->
+  <div class="info-box">
+    <h2 style="color: #1e3c72; margin-top: 0;">Recently Updated Projects</h2>
+    {% if recent_projects %}
+      <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+          <tr style="background: #f5f5f5; border-bottom: 2px solid #ddd;">
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #333;">Project Title</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #333;">Status</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #333;">Ward</th>
+            <th style="padding: 12px; text-align: right; font-weight: 600; color: #333;">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for project in recent_projects %}
+            <tr style="border-bottom: 1px solid #eee;">
+              <td style="padding: 12px;">
+                <a href="/projects/{{ project.slug }}/" style="color: #1e3c72; text-decoration: none; font-weight: 500;">
+                  {{ project.title }}
+                </a>
+              </td>
+              <td style="padding: 12px; text-align: center;">
+                <span style="background: {% if project.status == 'completed' %}#d4edda{% elif project.status == 'in_progress' %}#cce5ff{% elif project.status == 'on_hold' %}#fff3cd{% else %}#f8d7da{% endif %}; 
+                             color: {% if project.status == 'completed' %}#155724{% elif project.status == 'in_progress' %}#004085{% elif project.status == 'on_hold' %}#856404{% else %}#721c24{% endif %}; 
+                             padding: 4px 10px; border-radius: 3px; font-size: 0.85rem; font-weight: 600;">
+                  {{ project.get_status_display }}
+                </span>
+              </td>
+              <td style="padding: 12px; text-align: center; color: #555;">
+                {{ project.ward.name|default:"—" }}
+              </td>
+              <td style="padding: 12px; text-align: right; color: #666; font-size: 0.9rem;">
+                {{ project.created_at|date:"M d, Y" }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color: #666; font-style: italic; margin-top: 15px;">No recent projects available.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
