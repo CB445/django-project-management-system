@@ -1,5 +1,5 @@
-# Portfolio
+Note on Repository History
 
-This folder is intended for portfolio-related projects and files.
+This project was originally developed as part of a university module using an institution-managed Git repository. Access to the original repository and commit history was removed after the module concluded.
 
-Add your portfolio projects, documentation, and related files here.
+This repository contains the final submitted version of the project, re-uploaded for portfolio and CV purposes. The code, documentation, and functionality reflect the completed state of the project at submission.
